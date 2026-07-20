@@ -8,9 +8,7 @@
 </head>
 <body>
 
-    <!-- ========================================================
-         SIDEBAR
-         ======================================================== -->
+    
     <aside class="sidebar">
         <div class="sidebar-logo">
             <span class="logo-icon">🗂️</span>
@@ -33,21 +31,16 @@
     </aside>
 
 
-    <!-- ========================================================
-         MAIN CONTENT
-         ======================================================== -->
+    
     <main class="main-content">
 
-        <!-- Top bar: current user + logout -->
+        
         <div class="topbar">
             <span id="topbar-username" class="topbar-username"></span>
             <button class="btn btn-logout" onclick="logout()">⏻ Logout</button>
         </div>
 
 
-        <!-- ==================================================
-             DASHBOARD PAGE
-             ================================================== -->
         <section id="dashboard-page" class="page">
 
             <div class="page-header">
@@ -55,7 +48,7 @@
                 <p class="page-subtitle">Real-time tracking application</p>
             </div>
 
-            <!-- Summary Cards -->
+            
             <div class="cards-grid">
                 <div class="card">
                     <div class="card-icon icon-balance">🏦</div>
@@ -79,7 +72,7 @@
                 </div>
             </div>
 
-            <!-- Chart + Preferences side by side -->
+            
             <div class="chart-prefs-grid">
 
                 <div class="chart-container">
@@ -105,7 +98,7 @@
 
             </div>
 
-            <!-- Transaction Table -->
+            
             <div class="table-container">
                 <div class="table-header">
                     <h3>All Transactions</h3>
@@ -135,7 +128,7 @@
                         </tr>
                     </thead>
                     <tbody id="transaction-table-body">
-                        <!-- Rows are built here by script.js -->
+                      
                     </tbody>
                 </table>
             </div>
@@ -143,9 +136,7 @@
         </section>
 
 
-        <!-- ==================================================
-             SETTINGS PAGE (hidden by default)
-             ================================================== -->
+       
         <section id="settings-page" class="page hidden">
 
             <div class="page-header">
@@ -182,9 +173,7 @@
     </main>
 
 
-    <!-- ========================================================
-         ADD / EDIT TRANSACTION MODAL (hidden by default)
-         ======================================================== -->
+   
     <div id="transaction-modal" class="modal-overlay hidden" onclick="closeModalOnOverlay(event)">
         <div class="modal-box">
             <div class="modal-header">
@@ -234,9 +223,7 @@
     </div>
 
 
-    <!-- ========================================================
-         SCRIPTS - order matters: Chart.js, then auth.js, then script.js
-         ======================================================== -->
+    
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="auth.js"></script>
     <script src="script.js"></script>
