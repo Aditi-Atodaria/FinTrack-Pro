@@ -1,21 +1,14 @@
-// ========================================================
-// script.js - FinTrack Pro dashboard logic
-// Only runs on index.html. Depends on auth.js being loaded
-// first (for requireLogin() and logout()).
-// ========================================================
 
-// Protect this page - bounce to login.html if not logged in
+
 requireLogin();
 
-// Keep a reference to the chart so we can destroy it before
-// redrawing (otherwise charts stack on top of each other)
+
 let cashFlowChart = null;
 
-// When editing an existing transaction, this holds its id.
-// null means the modal is in "add new" mode.
+
 let editingId = null;
 
-// Currency symbols, keyed by the values used in the <select>
+
 const CURRENCY_SYMBOLS = {
     USD: '$',
     EUR: '€',
@@ -25,9 +18,7 @@ const CURRENCY_SYMBOLS = {
 };
 
 
-// ========================================================
-// STORAGE HELPERS
-// ========================================================
+
 
 function loadTransactions() {
     const saved = localStorage.getItem('transactions');
@@ -43,25 +34,20 @@ function getCurrency() {
 }
 
 
-// ========================================================
-// PAGE NAVIGATION (Dashboard <-> Settings)
-// ========================================================
+
 
 function showPage(page) {
     document.getElementById('dashboard-page').classList.add('hidden');
     document.getElementById('settings-page').classList.add('hidden');
     document.getElementById(page + '-page').classList.remove('hidden');
 
-    // Update which sidebar link looks "active"
     document.getElementById('nav-dashboard').classList.remove('active');
     document.getElementById('nav-settings').classList.remove('active');
     document.getElementById('nav-' + page).classList.add('active');
 }
 
 
-// ========================================================
-// TOPBAR
-// ========================================================
+
 
 function loadTopbarUsername() {
     const name = localStorage.getItem('displayName') || localStorage.getItem('currentUser') || '';
@@ -69,9 +55,7 @@ function loadTopbarUsername() {
 }
 
 
-// ========================================================
-// MODAL CONTROLS
-// ========================================================
+
 
 function openModal() {
     editingId = null;
@@ -111,9 +95,7 @@ function closeModalOnOverlay(event) {
 }
 
 
-// ========================================================
-// ADD / EDIT TRANSACTION (one form handles both)
-// ========================================================
+
 
 document.getElementById('transaction-form').addEventListener('submit', function (event) {
     event.preventDefault();
@@ -132,7 +114,7 @@ document.getElementById('transaction-form').addEventListener('submit', function 
     const transactions = loadTransactions();
 
     if (editingId === null) {
-        // ADD MODE - push a brand new transaction
+        
         transactions.push({
             id: Date.now(),
             type,
@@ -142,8 +124,7 @@ document.getElementById('transaction-form').addEventListener('submit', function 
             category
         });
     } else {
-        // EDIT MODE - find the matching transaction and overwrite its fields,
-        // keeping the same id so the row stays "the same" record
+        
         const index = transactions.findIndex(t => t.id === editingId);
         if (index !== -1) {
             transactions[index] = { id: editingId, type, description, amount, date, category };
@@ -156,9 +137,7 @@ document.getElementById('transaction-form').addEventListener('submit', function 
 });
 
 
-// ========================================================
-// DELETE TRANSACTION
-// ========================================================
+
 
 function deleteTransaction(id) {
     let transactions = loadTransactions();
@@ -168,9 +147,7 @@ function deleteTransaction(id) {
 }
 
 
-// ========================================================
-// CALCULATIONS
-// ========================================================
+
 
 function calculateTotals(transactions) {
     let income = 0;
@@ -193,9 +170,7 @@ function formatMoney(amount) {
 }
 
 
-// ========================================================
-// RENDER: SUMMARY CARDS
-// ========================================================
+
 
 function updateCards() {
     const transactions = loadTransactions();
@@ -208,10 +183,7 @@ function updateCards() {
 }
 
 
-// ========================================================
-// RENDER: TABLE
-// Combines both the type filter (dropdown) and the search box.
-// ========================================================
+
 
 function renderTable() {
     const transactions = loadTransactions();
@@ -226,7 +198,7 @@ function renderTable() {
         return matchesType && matchesSearch;
     });
 
-    // Wipe and rebuild - the "render from data" pattern
+    
     tbody.innerHTML = '';
 
     if (visible.length === 0) {
@@ -253,9 +225,7 @@ function renderTable() {
 }
 
 
-// ========================================================
-// RENDER: CHART
-// ========================================================
+
 
 function renderChart() {
     const transactions = loadTransactions();
@@ -286,9 +256,7 @@ function renderChart() {
 }
 
 
-// ========================================================
-// MASTER REFRESH - call this after any change to data
-// ========================================================
+
 
 function refreshUI() {
     updateCards();
@@ -297,9 +265,7 @@ function refreshUI() {
 }
 
 
-// ========================================================
-// SETTINGS: PROFILE
-// ========================================================
+
 
 function saveProfile() {
     const name = document.getElementById('display-name').value.trim();
@@ -322,9 +288,7 @@ function loadProfile() {
 }
 
 
-// ========================================================
-// SETTINGS: DARK MODE
-// ========================================================
+
 
 function toggleDarkMode() {
     const isDark = document.getElementById('dark-mode-toggle').checked;
@@ -339,9 +303,7 @@ function loadDarkModePreference() {
 }
 
 
-// ========================================================
-// SETTINGS: RESET ALL DATA
-// ========================================================
+
 
 function resetAllData() {
     const confirmed = confirm('This will delete all transactions and settings. Are you sure?');
@@ -360,9 +322,6 @@ function resetAllData() {
 }
 
 
-// ========================================================
-// INIT - runs once when the page first loads
-// ========================================================
 
 loadDarkModePreference();
 loadProfile();
